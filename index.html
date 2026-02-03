@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Marriage Proposal</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffe4f0,#e0d4ff);
+  font-family:Arial, sans-serif;
+}
+.container{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  text-align:center;
+}
+h1{
+  color:#ff4d88;
+}
+.buttons{
+  margin-top:30px;
+  position:relative;
+  height:150px;
+}
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+}
+#yes{
+  background:#4ade80;
+  color:white;
+}
+#no{
+  background:#f87171;
+  color:white;
+  position:absolute;
+  left:60%;
+}
+#message{
+  display:none;
+  font-size:26px;
+  color:#ff4d88;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h1>Soundous, do you want to marry me? 💍❤️</h1>
+  <div class="buttons" id="buttons">
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 🙈</button>
+  </div>
+  <div id="message">Yaaay 😍 I knew it! You made me the happiest person 💖💍</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+const buttons = document.getElementById("buttons");
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+function moveNo(){
+  const x = Math.random() * 80;
+  const y = Math.random() * 80;
+  noBtn.style.left = x + "%";
+  noBtn.style.top = y + "%";
+}
+
+yesBtn.addEventListener("click", ()=>{
+  buttons.style.display="none";
+  message.style.display="block";
+});
+</script>
+</body>
+</html>
